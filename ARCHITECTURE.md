@@ -41,26 +41,32 @@ index.html  (meta tags, og tags, dark color-scheme, #root)
 
 - **CellularCanvas.jsx**: dependency-free canvas effect behind the hero —
   a **cyclic cellular automaton** (14 states, threshold 1, Chebyshev radius
-  2, ~12 ticks/s) whose waves render as riso ink bands via a cyclic
-  6-anchor palette (paper → sand → ink → plum → magenta → rose → paper).
-  Only cells below the drifting diagonal line paint (Bayer-jittered ragged
-  edge); above it the paper stays clean. Grid seeds concentric target
-  waves so waves organize within seconds; warms up 70 ticks before first
-  paint (110 under `prefers-reduced-motion`, which also disables the
-  animation loop). Pauses entirely when the canvas scrolls offscreen
-  (IntersectionObserver), resumes + repaints on re-entry. Transparent
-  background, DPR capped at 2, resize re-inits the grid (ResizeObserver
-  with window-resize fallback), bails out early when `getContext` is
-  unavailable (jsdom). Palette anchors are hardcoded — keep them in
-  harmony with `--accent` if the accent ever changes.
-- **og-image.png** (`public/`, ~6.9KB) is generated, not hand-made:
-  `scripts/generate-og-image.mjs` (`npm run og`) runs the same automaton
-  with a **threshold of 3** (vs 1 live) and 1600 warm-up ticks so the
-  static share card shows clean chevron wave fronts instead of the live
-  art's early-phase texture. Zero-dep PNG encoder (node:zlib + CRC32),
-  deterministic seed. `index.html` references it for og/twitter plus
-  JSON-LD `Person` and a canonical URL. Rerun `npm run og` if the palette
-  or composition changes.
+  2, ~12 ticks/s, 3px cells) rendered as a calm, churning riso-confetti
+  texture via a cyclic 6-anchor palette (paper → sand → ink → plum →
+  magenta → rose → paper). In this regime ("some neighbor excited" is
+  almost always true) the field advances in lockstep and never forms
+  distinct spirals — chosen deliberately after a live A/B against the
+  canonical R=1 spiral-maze recipe (correct dynamics, but too loud for
+  the page; both regimes are in git history, and the og script's env
+  knobs can preview either). Grid seeds concentric target waves for
+  large-scale structure; warms up 70 ticks before first paint (300 under
+  `prefers-reduced-motion`, which also disables the animation loop). Only
+  cells below the drifting diagonal line paint (Bayer-jittered ragged
+  edge); above it the paper stays clean. Pauses entirely when the canvas
+  scrolls offscreen (IntersectionObserver), resumes + repaints on
+  re-entry. Transparent background, DPR capped at 2, resize re-inits the
+  grid (ResizeObserver with window-resize fallback), bails out early when
+  `getContext` is unavailable (jsdom). Palette anchors are hardcoded —
+  keep them in harmony with `--accent` if the accent ever changes.
+- **og-image.png** (`public/`, ~26KB) is generated, not hand-made:
+  `scripts/generate-og-image.mjs` (`npm run og`) runs the **same rule** as
+  the live canvas (R=2, T=1, seeds, churn regime) for 300 ticks — the
+  same texture the hero shows. Zero-dep PNG encoder (node:zlib + CRC32),
+  deterministic seed. Env knobs (`OG_CELL/OG_THRESHOLD/OG_RADIUS/
+  OG_PAPER_MIX/OG_TICKS/OG_SEED/OG_OUT`) exist for previewing regimes —
+  e.g. the R=1 spiral maze. `index.html` references the PNG for
+  og/twitter plus JSON-LD `Person` and a canonical URL. Rerun
+  `npm run og` if the palette or composition changes.
 - All copy/data (projects, papers, jobs) is inline in the component files.
   Edit the array in the component to change content — there is no data layer.
 - Hero's contact box: the "command" is a `mailto:` link; the copy button

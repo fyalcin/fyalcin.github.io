@@ -6,13 +6,21 @@ import { dirname, join } from 'node:path';
 // Renders the same cyclic cellular automaton (same rule, palette, and
 // diagonal composition as CellularCanvas.jsx) into a static og-image.png.
 // Zero dependencies: PNG = deflateSync over filtered scanlines.
+// Preview knobs (env): OG_CELL, OG_THRESHOLD, OG_PAPER_MIX, OG_TICKS,
+// OG_SEED, OG_OUT — e.g. OG_PAPER_MIX=0.72 OG_OUT=/tmp/ghost.png npm run og
+
+const env = (name, fallback) =>
+  process.env[name] !== undefined ? Number(process.env[name]) : fallback;
 
 const W = 1200;
 const H = 630;
-const CELL = 5;
+const CELL = env('OG_CELL', 3);
 const STATES = 14;
-const RADIUS = 2;
-const THRESHOLD = 3;
+const RADIUS = env('OG_RADIUS', 2);
+const THRESHOLD = env('OG_THRESHOLD', 1);
+const PAPER_MIX = env('OG_PAPER_MIX', 0);
+const TICKS = env('OG_TICKS', 300);
+const SEED = env('OG_SEED', 20260904);
 
 const ANCHORS = [
   [246, 243, 234], // paper
@@ -48,10 +56,15 @@ const buildPalette = () => {
     const ease = (1 - Math.cos(Math.PI * f)) / 2;
     const a = ANCHORS[i];
     const b = ANCHORS[(i + 1) % ANCHORS.length];
+    const raw = [
+      a[0] + (b[0] - a[0]) * ease,
+      a[1] + (b[1] - a[1]) * ease,
+      a[2] + (b[2] - a[2]) * ease,
+    ];
     palette.push([
-      Math.round(a[0] + (b[0] - a[0]) * ease),
-      Math.round(a[1] + (b[1] - a[1]) * ease),
-      Math.round(a[2] + (b[2] - a[2]) * ease),
+      Math.round(raw[0] + (PAPER[0] - raw[0]) * PAPER_MIX),
+      Math.round(raw[1] + (PAPER[1] - raw[1]) * PAPER_MIX),
+      Math.round(raw[2] + (PAPER[2] - raw[2]) * PAPER_MIX),
     ]);
   }
   return palette;
@@ -59,7 +72,7 @@ const buildPalette = () => {
 
 const gw = Math.ceil(W / CELL);
 const gh = Math.ceil(H / CELL);
-const random = mulberry32(20260904);
+const random = mulberry32(SEED);
 const palette = buildPalette();
 
 let cur = new Uint8Array(gw * gh);
@@ -113,7 +126,7 @@ const tick = () => {
   next = tmp;
 };
 
-for (let i = 0; i < 1600; i += 1) tick();
+for (let i = 0; i < TICKS; i += 1) tick();
 
 const line = 0.62 + 0.04 * Math.sin(2);
 const pixels = Buffer.alloc(W * H * 3);
@@ -181,6 +194,8 @@ const png = Buffer.concat([
   chunk('IEND', Buffer.alloc(0)),
 ]);
 
-const outPath = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'og-image.png');
+const outPath =
+  process.env.OG_OUT ||
+  join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'og-image.png');
 writeFileSync(outPath, png);
 console.log(`wrote ${outPath} (${png.length} bytes)`);

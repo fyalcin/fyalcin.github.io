@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react';
 
-// Cyclic cellular automaton (Belousov–Zhabotinsky-style spiral waves),
-// rendered as riso ink bands behind the hero. Grid cells advance from
-// state i to i+1 (mod STATES) when a neighbor in the Chebyshev radius
-// already holds state i+1; the cyclic palette maps states back to paper.
+// Cyclic cellular automaton rendered as fine-grain riso texture behind
+// the hero. Radius-2 / threshold-1 regime: with 24 neighbors, "some
+// neighbor holds state i+1" is almost always true, so the field advances
+// in lockstep — a calm, churning confetti texture that never organizes
+// into distinct spirals. Chosen deliberately (user review): the canonical
+// R=1 spiral maze (see git history) was correct but too loud for the page.
 const CELL = 3;
 const STATES = 14;
 const RADIUS = 2;
@@ -85,7 +87,7 @@ const CellularCanvas = ({ className }) => {
       for (let i = 0; i < size; i += 1) {
         cur[i] = Math.floor(Math.random() * STATES);
       }
-      // Seed concentric target waves so spirals organize within seconds.
+      // Seed concentric target waves for a bit of large-scale structure.
       const seeds = Math.max(6, Math.floor(size / 2400));
       for (let k = 0; k < seeds; k += 1) {
         const cx = Math.floor(Math.random() * gw);
@@ -176,14 +178,14 @@ const CellularCanvas = ({ className }) => {
 
     const start = () => {
       if (!initGrid()) return;
-      warmUp(reducedMotion ? 110 : 70);
+      warmUp(reducedMotion ? 300 : 70);
       lastTick = 0;
       paint(0);
     };
 
     const onResize = () => {
       if (initGrid()) {
-        warmUp(reducedMotion ? 110 : 40);
+        warmUp(reducedMotion ? 300 : 40);
       }
       paint(0);
     };

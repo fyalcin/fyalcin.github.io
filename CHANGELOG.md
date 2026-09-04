@@ -6,6 +6,18 @@ reorder existing entries; corrections are new entries.
 
 ## 2026-09-04
 
+- fix(cca) v2: reverted hero to the R=2 churning regime (3px cells, seeds,
+  warm 70) per user choice — the R=1 spiral maze was correct but too loud;
+  churning texture preferred for calm. og generator matched to the same
+  regime and gained env preview knobs (OG_RADIUS etc.) used to A/B regimes
+  via static renders. Why: user saw real spirals after the R=1 retune but
+  found the maze overwhelming on the page.
+- fix(cca): retuned live hero to the canonical spiral recipe (radius 2 → 1
+  Moore, threshold 1, cell 3px → 4px, dropped target seeds, warm-up 70 →
+  400 ticks) — previous T=1/r=2 rule kept noise permanently excited so
+  spirals never emerged (user noticed); og generator set to the same rule,
+  removing the threshold-3 divergence. Verified spiral-maze frames via
+  static og renders. Why: user wanted to actually see spirals.
 - polish/a11y: rebranded favicon (was stale Vite-era purple logo), darkened
   --fg-faint to oklch(48%) for WCAG AA microtext, added skip-to-content
   link (#main), back-to-top now reveals only after scrolling past the hero
