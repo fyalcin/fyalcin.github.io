@@ -4,7 +4,8 @@
 
 Firat Yalcin's personal portfolio site (fyalcin.github.io): Vite 8 + React 19
 single-page app, deployed to GitHub Pages via GitHub Actions. Content lives
-inline in `src/components/`; verification is `npm run lint && npm run build`.
+inline in `src/components/`; verification is
+`npm run lint && npm run test && npm run build`.
 
 ## Read the state first (every session, before anything else)
 
@@ -53,11 +54,12 @@ inline in `src/components/`; verification is `npm run lint && npm run build`.
   when they appear.]
 - Session-boundary commits (see ritual below) are expected; pushes only when
   the user explicitly asks.
-- - Repo-specific: verification command is `npm run lint && npm run build`
-  (no test suite exists; do not invent one without asking). Deploys happen
-  automatically on push to `main` — pushes only when the user explicitly
-  asks, because a push is a production deploy. Content data lives inline in
-  `src/components/*.jsx`; there is no data layer.
+- - Repo-specific: verification command is
+  `npm run lint && npm run test && npm run build` (Vitest + RTL suite in
+  `src/__tests__/`; do not delete or bypass tests without asking). Deploys
+  happen automatically on push to `main` — pushes only when the user
+  explicitly asks, because a push is a production deploy. Content data lives
+  inline in `src/components/*.jsx`; there is no data layer.
 
 ## Maintenance protocol — every agent, every session
 
@@ -75,7 +77,8 @@ directory layout):
    agents can check whether it still holds instead of treating "failed" as
    permanent. When your change removes a known limitation, skim the changelog
    for failures naming it and flag the newly unblocked attempt to the user.
-3. Run the repo's verification command (`npm run lint && npm run build`) and confirm green
+3. Run the repo's verification command
+   (`npm run lint && npm run test && npm run build`) and confirm green
    before declaring anything done.
 4. If this file itself becomes stale, update it.
 
@@ -93,7 +96,7 @@ continue as normal. The steps, in order:
 2. Write a ≤60-line summary to `sessions_history/YYYY-MM-DD-<short-slug>.md`
    (Goal / What happened / Decisions / Left behind). Skip only if nothing
    changed since the last recorded summary.
-3. Run `npm run lint && npm run build`; if green:
+3. Run `npm run lint && npm run test && npm run build`; if green:
 
 ```bash
 git add -A && git commit -m "session: <one-liner>" && git tag session-$(date +%F-%H%M)

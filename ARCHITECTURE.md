@@ -13,29 +13,58 @@ Vite + React, content hardcoded in components, no CMS, no backend.
 | Bundler/dev server | Vite 8 (`@vitejs/plugin-react-swc`) | SWC transform, no Jest — no `tsconfig`/TS |
 | UI | React 19, plain JSX | StrictMode on |
 | Icons | lucide-react | |
-| Styling | single `src/index.css` | CSS custom properties (light theme), Google Fonts (DM Sans, DM Mono, Space Grotesk), no Tailwind |
+| Tests | Vitest 4 + @testing-library/react 16 + jsdom | config lives in `vite.config.js` `test` block; setup in `src/test-setup.js` |
+| Styling | single `src/index.css` | light riso-print aesthetic (own spin on omp.sh's structure): warm paper bg with 2px checkerboard grain (`conic-gradient`), ink text, magenta ink accent, hairline rules (ink @ 10/17%), Geist + JetBrains Mono; the hero terminal card is the page's only dark object — no Tailwind |
 | Lint | ESLint 10 flat config | `eslint.config.js`; react-hooks + react-refresh plugins |
 
 ## Topology / data flow
 
 ```
-index.html  (meta tags, og tags, #root)
+index.html  (meta tags, og tags, dark color-scheme, #root)
   └─ src/main.jsx         StrictMode + createRoot
        └─ src/App.jsx     scroll-spy (IntersectionObserver over section[id],
                           rootMargin -35%/-55%) → activeSection state
-            ├─ Sidebar    fixed left nav; active link from activeSection
+            ├─ Sidebar    sticky left rail (mono nav, indices 00–04, active
+            │             = accent + left bar); collapses to top bar <960px
             ├─ main-content (in DOM order = page order)
-            │   ├─ Hero
+            │   ├─ Hero          (section#home) — display headline with
+            │   │    per-line colors (fg/dim/accent), terminal-style contact
+            │   │    box (~/contact, $ echo <email>, copy button), and
+            │   │    CellularCanvas background art
             │   ├─ About          (section#about)
             │   ├─ Projects       (section#projects)
             │   ├─ Publications   (section#publications)
             │   ├─ Experience     (section#experience)
-            │   └─ site-footer
-            └─ back-to-top button (smooth scroll)
+            │   └─ site-footer (mono, brand left / note right)
+            └─ back-to-top button (fixed, hairline square, smooth scroll)
 ```
 
+- **CellularCanvas.jsx**: dependency-free canvas effect behind the hero —
+  a **cyclic cellular automaton** (14 states, threshold 1, Chebyshev radius
+  2, ~12 ticks/s) whose waves render as riso ink bands via a cyclic
+  6-anchor palette (paper → sand → ink → plum → magenta → rose → paper).
+  Only cells below the drifting diagonal line paint (Bayer-jittered ragged
+  edge); above it the paper stays clean. Grid seeds concentric target
+  waves so waves organize within seconds; warms up 70 ticks before first
+  paint (110 under `prefers-reduced-motion`, which also disables the
+  animation loop). Pauses entirely when the canvas scrolls offscreen
+  (IntersectionObserver), resumes + repaints on re-entry. Transparent
+  background, DPR capped at 2, resize re-inits the grid (ResizeObserver
+  with window-resize fallback), bails out early when `getContext` is
+  unavailable (jsdom). Palette anchors are hardcoded — keep them in
+  harmony with `--accent` if the accent ever changes.
+- **og-image.png** (`public/`, ~6.9KB) is generated, not hand-made:
+  `scripts/generate-og-image.mjs` (`npm run og`) runs the same automaton
+  with a **threshold of 3** (vs 1 live) and 1600 warm-up ticks so the
+  static share card shows clean chevron wave fronts instead of the live
+  art's early-phase texture. Zero-dep PNG encoder (node:zlib + CRC32),
+  deterministic seed. `index.html` references it for og/twitter plus
+  JSON-LD `Person` and a canonical URL. Rerun `npm run og` if the palette
+  or composition changes.
 - All copy/data (projects, papers, jobs) is inline in the component files.
   Edit the array in the component to change content — there is no data layer.
+- Hero's contact box: the "command" is a `mailto:` link; the copy button
+  uses `navigator.clipboard` (guarded) and flips to `copied ✓` for 2s.
 - Section ids are load-bearing: `Sidebar.jsx` nav hrefs and App's observer
   target `section[id]`; keep ids in sync when adding a section.
 - `App.jsx` also tracks "Back to top" button and footer year.
@@ -45,30 +74,52 @@ index.html  (meta tags, og tags, #root)
 | Purpose | Command |
 |---|---|
 | Dev server | `npm run dev` |
-| Verify (lint + production build) | `npm run lint && npm run build` |
+| Lint only | `npm run lint` |
+| Tests (one shot) | `npm run test` (`vitest run`; watch mode: `npx vitest`) |
+| Verify (lint + tests + build) | `npm run lint && npm run test && npm run build` |
 | Serve production build locally | `npm run preview` |
+| Regenerate og-image.png | `npm run og` (rerun after palette/rule changes) |
 
-There is **no test suite**; verification is lint + a successful build. The
-pre-commit hook (`scripts/hooks/pre-commit`, installed in `.git/hooks/`) runs
-exactly that.
+The test suite (`src/__tests__/app.test.jsx`, 7 tests) renders the full App
+in jsdom and asserts the invariants that lint/build cannot catch:
+
+- every in-page `a[href^="#"]` target exists as a `section[id]` (catches
+  Sidebar/Hero vs section id drift)
+- every nav entry resolves to a section; nav has exactly 5 links
+- content shapes: 2 project items, 3 publication items, 6 timeline items,
+  4 skill items
+- external URLs are well-formed; `github.com` links are under `/fyalcin/`
+- back-to-top button calls `window.scrollTo({top: 0, behavior: 'smooth'})`
+
+Gotcha: Vitest runs with `globals: false`, so RTL's automatic cleanup does
+not register itself — tests must call `cleanup()` in an explicit
+`afterEach` (already done in `app.test.jsx`). `src/test-setup.js` stubs
+`IntersectionObserver` and `window.scrollTo`, which jsdom lacks.
+
+The pre-commit hook (`scripts/hooks/pre-commit`, installed in
+`.git/hooks/`) runs exactly the verify command.
 
 ## Deployment
 
 `.github/workflows/deploy.yml` — on push to `main`/`master` (or manual
-dispatch): `npm ci` → `npm run lint` → `npm run build` → upload `dist/` →
-`actions/deploy-pages@v4`. GitHub Pages serves from the Actions deployment
-(artifact), not from a branch. Node 20 in CI. Concurrency group `pages`
-cancels in-progress runs.
+dispatch): `npm ci` → `npm run lint` → `npm run test` → `npm run build` →
+upload `dist/` → `actions/deploy-pages@v4`. GitHub Pages serves from the
+Actions deployment (artifact), not from a branch. Node 20 in CI. Concurrency
+group `pages` cancels in-progress runs.
 
 ## Conventions
 
 - Components: arrow-function `const X = () => …`, default export at bottom,
   one component per file in `src/components/`.
 - Content arrays inline at the top of the component; tags as string arrays.
-- Semicolon + single-quote style in components; `main.jsx` uses the
-  scaffold's no-semicolon style (harmless inconsistency, linter passes).
-- Colors/fonts via CSS variables in `:root` (`src/index.css`); add new visual
-  tokens there, don't hardcode hex in components.
+- Semicolon + single-quote style in components; `main.jsx` and
+  `vite.config.js` use the scaffold's no-semicolon style (harmless
+  inconsistency, linter passes).
+- Visual tokens via CSS variables in `:root` (`src/index.css`); add new
+  tokens there, don't hardcode hex in components (DitherCanvas palette
+  constants are the one sanctioned exception).
+- Mono-uppercase micro-typography (kickers, dates, tags) is the house style;
+  use `.mono-kicker` or the mono class patterns rather than one-off styles.
 - `github-links.md` is a scratch list of the author's GitHub repos
   (tribosurf, surfflow, polflow); only surfflow + polflow currently appear in
   Projects.
@@ -76,7 +127,10 @@ cancels in-progress runs.
 ## Known issues / open questions
 
 - `npm audit` reports 2 vulnerabilities (1 moderate, 1 high) in the dev
-  dependency tree as of bootstrap (2026-09-04); not blocking deploys, worth a
+  dependency tree as of 2026-09-04; not blocking deploys, worth a
   `npm audit fix` pass.
+- Vite 8 emits a warning during test runs recommending `@vitejs/plugin-react`
+  over `@vitejs/plugin-react-swc` (rolldown migration notice); harmless,
+  cosmetic.
 - No 404.html for GitHub Pages; SPA is single-route so low priority.
 - og:image is not set in `index.html` meta tags.

@@ -1,6 +1,6 @@
 #!/bin/sh
-# Pre-commit hook: blocks the commit while lint or build is red.
+# Pre-commit hook: blocks the commit while lint, tests, or build are red.
 set -e
 cd "$(git rev-parse --show-toplevel)"
-echo "pre-commit: npm run lint && npm run build"
-npm run lint && npm run build
+echo "pre-commit: npm run lint && npm run test && npm run build"
+npm run lint && npm run test && npm run build

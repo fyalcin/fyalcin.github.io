@@ -3,22 +3,22 @@ import { Terminal, Database, Server, Cpu } from 'lucide-react';
 const About = () => {
   const skills = [
     {
-      icon: <Terminal className="text-accent" size={24} />,
+      icon: <Terminal size={24} />,
       title: "Python & Backend",
       desc: "Advanced automation scripts, data processing, batch pipelines, and REST APIs with FastAPI & Flask."
     },
     {
-      icon: <Cpu className="text-accent" size={24} />,
+      icon: <Cpu size={24} />,
       title: "Simulation Workflows",
       desc: "Orchestrating large-scale simulations using FireWorks and Slurm on HPC clusters."
     },
     {
-      icon: <Server className="text-accent" size={24} />,
+      icon: <Server size={24} />,
       title: "Infrastructure",
       desc: "Linux power user, Docker, self-hosted services, and reproducible environments."
     },
     {
-      icon: <Database className="text-accent" size={24} />,
+      icon: <Database size={24} />,
       title: "Data & ML",
       desc: "Pandas, NumPy, SciPy, and integrating agentic workflows for automated research."
     }
