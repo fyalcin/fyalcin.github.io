@@ -84,4 +84,12 @@ Verified on the Dell: lint, ten tests, build, and Chrome at 320, 390 and 1440px
 with scripts disabled. The dedicated profile endpoint was closed, so the final
 layout check used isolated headless Chrome. No dependency versions changed.
 
-GitHub publication and live verification are pending at this checkpoint.
+Published and verified on 1 December 2026:
+
+- URL: https://fyalcin.github.io/
+- Release commit: `e683902276c836ee5dc62218ebe8affe152a81df`.
+- [GitHub Actions run](https://github.com/fyalcin/fyalcin.github.io/actions/runs/46610864271): build and deployment succeeded.
+- Both the normal URL and a release-specific URL returned HTTP 200 and matched
+  the local Classic artifact byte-for-byte. `/versions/` returned HTTP 404.
+- No remaining work for this publication. The old source/tests remain in the
+  repository; the previous favicon edit is preserved locally and is not deployed.

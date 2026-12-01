@@ -13,15 +13,19 @@ Last updated: 1 December 2026, Dell (`firat-Precision-T1700`).
   1440px with scripts disabled: no overflow, three papers, two software links,
   default serif typography. The dedicated profile endpoint was unavailable;
   the check used an isolated headless Chrome instead.
-- Release prepared for GitHub Pages at https://fyalcin.github.io/.
-  Commit, push, Actions deployment and live verification are the remaining steps.
+- **Published and verified:** https://fyalcin.github.io/. Release commit
+  `e683902276c836ee5dc62218ebe8affe152a81df`; GitHub Actions run
+  `46610864271` passed build and deployment. The live response is byte-for-byte
+  identical to the verified Classic artifact; `/versions/` returns 404.
 - Earlier comparisons are retained locally and can be regenerated manually
   with `npm run variants`. The production build does not use them.
 - The previous React implementation and its tests remain as reference.
 
 ## Next actions
 
-- Complete deployment and verify the live page.
+- No remaining work for this publication. Future content edits go in index.html.
+- A pre-existing local change to `public/favicon.svg` is preserved, unstaged;
+  it is excluded from production and was not needed for this release.
 
 ## Blocked by
 

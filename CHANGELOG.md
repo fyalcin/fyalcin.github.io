@@ -87,3 +87,4 @@ reorder existing entries; corrections are new entries.
 
 - publish: selected Classic as requested; adopted its spacing and keyboard focus styles in the root HTML, removed comparison navigation from the final page and updated the footer date. Production now emits only index.html; comparisons and old artwork are excluded and retained locally.
 - verification: lint, ten tests and production build pass; Chrome checked desktop/phone widths with scripts disabled. The dedicated profile connection was unavailable, so isolated headless Chrome supplied final layout checks. No dependency changes.
+- deployed: release e683902 passed GitHub Actions run 46610864271; https://fyalcin.github.io/ returns the verified Classic HTML byte-for-byte with HTTP 200, while /versions/ returns 404. Publication complete.

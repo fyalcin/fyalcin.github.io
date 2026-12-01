@@ -11,7 +11,9 @@ Replace the public website with the selected Classic HTML design.
 - Restricted the production build to one HTML file, excluding alternatives.
 - Preserved earlier comparisons locally and the original React tests in source.
 - Lint, ten tests and build passed; Chrome checked three screen widths.
-- Release is prepared; publication and live verification are pending.
+- Published release e683902; Actions run 46610864271 passed build and deployment.
+- Verified https://fyalcin.github.io/ returns the exact Classic artifact, with
+  HTTP 200; the comparison gallery is excluded (HTTP 404).
 
 ## Decisions
 
@@ -20,4 +22,5 @@ Replace the public website with the selected Classic HTML design.
 
 ## Left behind
 
-- Complete push and GitHub Actions verification, then record the live result.
+- Publication complete. See STATUS.md for the release and verification details.
+- Preserved the earlier unstaged favicon edit; production excludes it.

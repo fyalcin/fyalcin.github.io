@@ -50,6 +50,14 @@ to main/master or manual dispatch. The tracked lockfile matches package.json;
 no dependency versions changed for this release. GitHub Pages uses Actions,
 not a branch-based copy. Publish only when Fırat explicitly requests it.
 
+Published on 1 December 2026 from commit
+`e683902276c836ee5dc62218ebe8affe152a81df`.
+[GitHub Actions run 46610864271](https://github.com/fyalcin/fyalcin.github.io/actions/runs/46610864271)
+succeeded. Both the normal public URL and a release-specific URL returned HTTP
+200 with bytes identical to the local artifact. `/versions/` returned HTTP 404,
+confirming comparisons were excluded. Artifact SHA-256:
+`8fe193fe50570ac551c64c120ea29befae33deff90b0f616bee0c5850e1a5f4b`.
+
 ## Local preview
 
 `fyalcin-preview.service` serves `dist/` on http://100.74.102.40:8096/.
