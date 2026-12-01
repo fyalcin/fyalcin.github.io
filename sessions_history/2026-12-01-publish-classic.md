@@ -24,3 +24,9 @@ Replace the public website with the selected Classic HTML design.
 
 - Publication complete. See STATUS.md for the release and verification details.
 - Preserved the earlier unstaged favicon edit; production excludes it.
+
+## Session closeout
+
+Fırat ended the session on 1 December 2026. Production is verified and all
+release changes and handoff notes have been pushed. The earlier favicon edit
+remains unstaged and excluded from production. No unfinished release work.
