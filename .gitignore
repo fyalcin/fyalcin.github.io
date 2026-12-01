@@ -28,3 +28,6 @@ dist-ssr
 CV-plaintext.txt
 publications.md
 job-scraper-app.md
+
+# Generated design comparisons, retained locally for reference.
+/public/versions/

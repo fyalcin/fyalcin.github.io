@@ -2,10 +2,14 @@
 
 ## What this repo is
 
-Firat Yalcin's personal portfolio site (fyalcin.github.io): Vite 8 + React 19
-single-page app, deployed to GitHub Pages via GitHub Actions. Content lives
-inline in `src/components/`; verification is
-`npm run lint && npm run test && npm run build`.
+Firat Yalcin's personal website (fyalcin.github.io). The selected Classic page
+is one self-contained HTML file, `index.html`, with a short inline style.
+Vite builds only that page: `publicDir: false` excludes old artwork and design
+comparisons from production. The old React source and tests remain as reference.
+Verification is `npm run lint && npm run test && npm run build`.
+
+For design comparisons, `npm run variants` generates ignored local files in
+`public/versions/` from `scripts/generate-variants.mjs`; production does not use them.
 
 ## Read the state first (every session, before anything else)
 
@@ -58,8 +62,8 @@ inline in `src/components/`; verification is
   `npm run lint && npm run test && npm run build` (Vitest + RTL suite in
   `src/__tests__/`; do not delete or bypass tests without asking). Deploys
   happen automatically on push to `main` — pushes only when the user
-  explicitly asks, because a push is a production deploy. Content data lives
-  inline in `src/components/*.jsx`; there is no data layer.
+  explicitly asks, because a push is a production deploy. Edit current page
+  content in `index.html`; `src/components/*.jsx` belongs to the previous design.
 
 ## Maintenance protocol — every agent, every session
 

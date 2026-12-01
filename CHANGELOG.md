@@ -67,3 +67,23 @@ reorder existing entries; corrections are new entries.
   durable cross-session state per AGENTS.md protocol.
 - bootstrap: ran `npm install` (deps were missing in the clone). Lint + build
   green. Why: verification requires the toolchain.
+
+## 16.11.2026
+
+- redesign: replaced the runtime entry point with a minimalist academic HTML/CSS page, matching favicon and decorative lattice; preserved the previous React implementation and its tests for review. Biography, publications and software credits checked against the approved career record.
+- test: added three checks for the static entry point; the first run failed because Vitest rewrites import.meta.url to an HTTP URL in jsdom, fixed by resolving source paths from the test working directory. Lint, all ten tests and the static production build pass.
+- preview: served dist/ at http://100.74.102.40:8096/ with a transient systemd user service; verified HTTP, seven viewport widths, navigation and keyboard access without JavaScript. Public GitHub Pages unchanged; awaiting design review.
+
+- simplify: Fırat requested a much simpler page like one made by someone learning HTML; replaced the styled layout with a single self-contained HTML file using default typography, headings, lists and standard links, and a few inline spacing rules. Removed the separate stylesheet and adjusted static-page checks for the simpler markup.
+- verification: the shorter contact section exposed an arbitrary minimum-length assertion; replaced it with a section-heading check. Lint, all ten tests and build pass; Chrome confirmed the revised single-file page at 320, 390 and 1440px without JavaScript, external styles or overflow.
+
+## 18.11.2026
+
+- versions: after approval of the basic HTML direction, added Classic, Blue, Paper and Sidebar alternatives with shared content, inline styles, a comparison page and links between versions; kept the approved root page unchanged. Build regenerates the variants without new dependencies.
+- verification: the generator initially failed lint because this repository does not declare URL as a Node global; fixed with an explicit node:url import. Lint, all ten existing tests and build pass.
+- preview: verified the comparison gallery and four variants over Tailscale at five viewport widths with JavaScript disabled; identical main content, no overflow/browser errors, all comparison links HTTP 200 and keyboard navigation working. Desktop and mobile screenshots inspected.
+
+## 1 December 2026
+
+- publish: selected Classic as requested; adopted its spacing and keyboard focus styles in the root HTML, removed comparison navigation from the final page and updated the footer date. Production now emits only index.html; comparisons and old artwork are excluded and retained locally.
+- verification: lint, ten tests and production build pass; Chrome checked desktop/phone widths with scripts disabled. The dedicated profile connection was unavailable, so isolated headless Chrome supplied final layout checks. No dependency changes.

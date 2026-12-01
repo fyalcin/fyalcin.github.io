@@ -1,59 +1,98 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <meta name="description" content="Firat Yalcin is a computational physicist and backend developer specializing in scientific software, HPC workflows, and automation." />
-    <meta name="theme-color" content="#f6f3ea" />
-    <link rel="canonical" href="https://fyalcin.github.io/" />
-    <meta property="og:title" content="Firat Yalcin | Computational Physicist" />
-    <meta property="og:description" content="Computational physicist and backend developer building scientific software, HPC workflows, and automation tools." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://fyalcin.github.io/" />
-    <meta property="og:image" content="https://fyalcin.github.io/og-image.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Generative riso-print artwork of cyclic cellular automaton spiral waves in magenta and ink on warm paper." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Firat Yalcin | Computational Physicist" />
-    <meta name="twitter:description" content="Computational physicist and backend developer building scientific software, HPC workflows, and automation tools." />
-    <meta name="twitter:image" content="https://fyalcin.github.io/og-image.png" />
-    <title>Firat Yalcin | Computational Physicist</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Firat Yalcin",
-        "url": "https://fyalcin.github.io/",
-        "email": "mailto:firat.yalcin@univie.ac.at",
-        "jobTitle": "Computational Physicist & Software Engineer",
-        "sameAs": [
-          "https://github.com/fyalcin",
-          "https://linkedin.com/in/firat-yalcin"
-        ],
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Vienna" },
-        "knowsAbout": [
-          "Python",
-          "Computational Physics",
-          "Density Functional Theory",
-          "High-Performance Computing",
-          "FastAPI",
-          "Scientific Workflow Automation"
-        ]
-      }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fırat Yalçın's personal page. Computational materials physics, research papers and scientific software.">
+  <title>Fırat Yalçın</title>
+  <style>
+    body {
+      max-width: 750px;
+      margin: 32px auto;
+      padding: 0 20px;
+      line-height: 1.5;
+    }
+    li { margin-bottom: 12px; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Fırat Yalçın</h1>
+    <p>Computational materials physicist, based in Vienna, Austria.</p>
+    <p>
+      I'm finishing my PhD in Physics at the University of Vienna.
+      I work on materials simulations and write Python software to help run them.
+    </p>
+    <p>
+      <a href="mailto:firat.yalcin@univie.ac.at">Email</a> |
+      <a href="https://github.com/fyalcin">GitHub</a> |
+      <a href="https://www.linkedin.com/in/firat-yalcin/">LinkedIn</a>
+    </p>
+
+    <section id="research">
+      <h2>Research</h2>
+      <p>
+        I use density functional theory to study surfaces, defects and polarons
+        in materials, particularly metal oxides. I'm also interested in automating
+        calculations so that many structures and configurations can be studied systematically.
+      </p>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <ul>
+        <li>
+          <a href="https://doi.org/10.1038/s41524-026-01983-5">Automated modeling of polarons: defects and reactivity on TiO<sub>2</sub>(110) surfaces</a><br>
+          <strong>F. Yalcin</strong>, C. Verdi, V. C. Birschitzky, M. Meier, M. Wolloch and M. Reticcioli.<br>
+          <i>npj Computational Materials</i> 12, 254 (2026).
+        </li>
+        <li>
+          <a href="https://doi.org/10.1016/j.commatsci.2024.112799">SurfFlow: High-throughput surface energy calculations for arbitrary crystals</a><br>
+          <strong>F. Yalcin</strong> and M. Wolloch.<br>
+          <i>Computational Materials Science</i> 234, 112799 (2024).
+        </li>
+        <li>
+          <a href="https://doi.org/10.1016/j.commatsci.2022.111302">High-throughput generation of potential energy surfaces for solid interfaces</a><br>
+          M. Wolloch, G. Losi, O. Chehaimi, <strong>F. Yalcin</strong>, M. Ferrario and M. C. Righi.<br>
+          <i>Computational Materials Science</i> 207, 111302 (2022).
+        </li>
+      </ul>
+    </section>
+
+    <section id="software">
+      <h2>Software</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/fyalcin/surfflow">surfflow</a>:
+          Python workflows for surface energy calculations. I am the main developer,
+          working with Michael Wolloch.
+          Also available on <a href="https://pypi.org/project/surfflow/">PyPI</a>.
+        </li>
+        <li>
+          <a href="https://github.com/fyalcin/polflow">polflow</a>:
+          Python workflows for modeling polarons. I developed the workflow core and
+          a runtime handler for detecting polaron delocalization;
+          collaborators contributed the machine-learning components.
+        </li>
+      </ul>
+    </section>
+
+    <section id="background">
+      <h2>Background</h2>
+      <ul>
+        <li>PhD in Physics (in progress), University of Vienna.</li>
+        <li>MSc and BSc in Physics, Middle East Technical University, Ankara.</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:firat.yalcin@univie.ac.at">firat.yalcin@univie.ac.at</a></p>
+    </section>
+  </main>
+
+  <hr>
+  <p><small>Last updated: <time datetime="2026-12-01">1 December 2026</time>.</small></p>
+</body>
 </html>
